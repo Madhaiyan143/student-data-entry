@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="stylesheet" href="{% static 'frontend/css/table.css' %}">
+</head>
+<body>
+    <main class="student-page">
+        <section class="student-card">
+            {% if edit_student %}
+                <h2>Edit Student</h2>
+                <form class="student-form" method="post" action="{% url 'update_student' edit_student.id %}">
+                    {% csrf_token %}
+                    <input type="text" name="roll_no" value="{{ edit_student.roll_no }}" required>
+                    <input type="text" name="name" value="{{ edit_student.name }}" required>
+                    <input type="text" name="department" value="{{ edit_student.department }}" required>
+                    <input type="text" name="section" value="{{ edit_student.section }}" required>
+                    <button class="primary-button" type="submit">Update Student</button>
+                    <a class="cancel-button" href="{% url 'table' %}">Cancel</a>
+                </form>
+            {% else %}
+                <h2>Add Student</h2>
+                <form class="student-form" method="post" action="{% url 'add_student' %}">
+                    {% csrf_token %}
+                    <input type="text" name="roll_no" placeholder="Roll number" required>
+                    <input type="text" name="name" placeholder="Name" required>
+                    <input type="text" name="department" placeholder="Department" required>
+                    <input type="text" name="section" placeholder="Section" required>
+                    <button class="primary-button" type="submit">Add Student</button>
+                </form>
+            {% endif %}
+        </section>
+
+        <section class="table-card">
+            <h2>Student Table</h2>
+            <form class="search-form" method="get" action="{% url 'table' %}">
+                <input type="search" name="q" value="{{ search_query }}" placeholder="Search roll number, name, department or section">
+                <button class="primary-button" type="submit">Search</button>
+                {% if search_query %}
+                    <a class="cancel-button" href="{% url 'table' %}">Clear</a>
+                {% endif %}
+            </form>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll no</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Section</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.roll_no }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.department }}</td>
+                            <td>{{ student.section }}</td>
+                            <td class="actions">
+                                <a class="update-button" href="{% url 'table' %}?edit={{ student.id }}">Update</a>
+                                <form method="post" action="{% url 'delete_student' student.id %}">
+                                    {% csrf_token %}
+                                    <button class="delete-button" type="submit" onclick="return confirm('Delete this student?');">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td class="empty-row" colspan="5">No student data available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

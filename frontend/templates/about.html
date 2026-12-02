@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+</head>
+<body>
+
+    <h1>About Me</h1>
+
+    {% if role == "admin" %}
+
+        <h1>Department: {{ department }}</h1>
+        <h2>ID: {{ id }}</h2>
+
+    {% elif role == "user" %}
+
+        <h3>Name: {{ name }}</h3>
+
+    {% else %}
+
+        <h3>Unknown Role :{{role}}</h3>
+
+    {% endif %}
+
+</body>
+</html>
